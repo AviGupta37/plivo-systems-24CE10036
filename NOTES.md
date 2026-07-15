@@ -1,0 +1,5 @@
+My design implements a hybrid architecture combining Forward Error Correction (FEC) and Automatic Repeat reQuest (ARQ) alongside a minimal jitter buffer. To overcome the latency penalty of full round-trip retransmissions, the sender transmits an XOR parity packet for every two standard frames. This allows the receiver to instantly recover single-packet drops on the fly, dramatically lowering the required playout delay while keeping bandwidth overhead securely under the 2.0x limit. For burst losses that defeat the two-frame FEC window, the receiver relies on a fallback NACK mechanism, requesting a retransmission if a sequence gap persists beyond a 15ms grace period. 
+
+You should grade my submission at a delay of **55ms**. 
+
+This architecture breaks under prolonged burst losses (e.g., more than two consecutive dropped packets) combined with high jitter. In these extreme scenarios, the FEC window cannot recover the lost frames natively, and the subsequent NACKs take too long to traverse the network round-trip, causing the retransmitted packets to arrive after the tight 55ms playout deadline.
